@@ -7,7 +7,7 @@ project:
     An independent, self-contained, Feit-Thompson-free Lean 4 disproof of Kourovka Notebook
     Problem 20.52 (posed by Desmond MacHale), proving unconditionally that no finite non-abelian
     group G of odd order satisfies |G| - k(G) = 262144 (= 16 * 16384). The formalization spans
-    95 modules (63,005 lines) and includes a standalone kernel-checked proof that every finite
+    96 library modules (63,438 Lean lines) and includes a standalone kernel-checked proof that every finite
     group of odd order <= 442368 is solvable (`odd_order_solvable_le_442368`), followed by a
     kernel-checked class-sieve exhaustion and twelve hand exclusions using strictly the three
     standard axioms [propext, Classical.choice, Quot.sound] with zero sorry and zero native_decide.
@@ -49,7 +49,7 @@ sources:
     note: >-
       Prior independent disproof at m = 16384 (262144) submitted to Palomar and
       google-deepmind/formal-conjectures (#10598) on 2026-12-15. Our formalization
-      was constructed completely independently via a distinct 95-module proof architecture
+      was constructed completely independently via a distinct 96-module proof architecture
       including a standalone odd-order solvability certificate for |G| <= 442368.
     author_endorsement: "not-contacted"
 
@@ -85,7 +85,7 @@ automation:
       tool_setup: >-
         AI-assisted mathematical proof search and Lean 4 formalization directed, reviewed,
         and verified by Scott Brown (Presencis Ltd), independently sealed on 2026-12-16
-        (95 modules, 63,005 lines) and ported to leanprover/lean4:v4.36.0 + Mathlib v4.36.0.
+        (96 library modules, 63,438 Lean lines) and ported to leanprover/lean4:v4.36.0 + Mathlib v4.36.0.
   notes: >-
     AI models assisted with proof search and Lean 4 formalization under human direction
     by Scott Brown (Presencis Ltd).
