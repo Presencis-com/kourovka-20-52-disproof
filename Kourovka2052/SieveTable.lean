@@ -1,0 +1,156 @@
+module
+
+public import Kourovka2052.CountBlock00
+public import Kourovka2052.CountBlock01
+public import Kourovka2052.CountBlock02
+public import Kourovka2052.CountBlock03
+public import Kourovka2052.CountBlock04
+public import Kourovka2052.CountBlock05
+public import Kourovka2052.CountBlock06
+public import Kourovka2052.CountBlock07
+public import Kourovka2052.CountBlock08
+public import Kourovka2052.CountBlock09
+public import Kourovka2052.CountBlock10
+
+@[expose] public section
+
+/-! Combine all pages and apply induction on order. -/
+
+namespace Kourovka2052.Phase2
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 12000000
+
+theorem database_checked : database.all (nodeOK database) = true :=
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage000,
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage001,
+  verifiedpage002⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage003,
+  verifiedpage004⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage005,
+  verifiedpage006⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage007,
+  verifiedpage008⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage009,
+  verifiedpage010⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage011,
+  verifiedpage012⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage013,
+  verifiedpage014⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage015,
+  verifiedpage016⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage017,
+  verifiedpage018⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage019,
+  verifiedpage020⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage021,
+  verifiedpage022⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage023,
+  verifiedpage024⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage025,
+  verifiedpage026⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage027,
+  verifiedpage028⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage029,
+  verifiedpage030⟩)⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage031,
+  verifiedpage032⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage033,
+  verifiedpage034⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage035,
+  verifiedpage036⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage037,
+  verifiedpage038⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage039,
+  verifiedpage040⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage041,
+  verifiedpage042⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage043,
+  verifiedpage044⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage045,
+  verifiedpage046⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage047,
+  verifiedpage048⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage049,
+  verifiedpage050⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage051,
+  verifiedpage052⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage053,
+  verifiedpage054⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage055,
+  verifiedpage056⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage057,
+  verifiedpage058⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage059,
+  verifiedpage060⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage061,
+  verifiedpage062⟩)⟩)⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage063,
+  verifiedpage064⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage065,
+  verifiedpage066⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage067,
+  verifiedpage068⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage069,
+  verifiedpage070⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage071,
+  verifiedpage072⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage073,
+  verifiedpage074⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage075,
+  verifiedpage076⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage077,
+  verifiedpage078⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage079,
+  verifiedpage080⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage081,
+  verifiedpage082⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage083,
+  verifiedpage084⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage085,
+  verifiedpage086⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage087,
+  verifiedpage088⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage089,
+  verifiedpage090⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage091,
+  verifiedpage092⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage093,
+  verifiedpage094⟩)⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage095,
+  verifiedpage096⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage097,
+  verifiedpage098⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage099,
+  verifiedpage100⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage101,
+  verifiedpage102⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage103,
+  verifiedpage104⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage105,
+  verifiedpage106⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage107,
+  verifiedpage108⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage109,
+  verifiedpage110⟩)⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage111,
+  verifiedpage112⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage113,
+  verifiedpage114⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage115,
+  verifiedpage116⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage117,
+  verifiedpage118⟩)⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage119,
+  verifiedpage120⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage121,
+  verifiedpage122⟩)⟩),
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨verifiedpage123,
+  verifiedpage124⟩),
+  (Bool.and_eq_true_iff.mpr ⟨verifiedpage125,
+  verifiedpage126⟩)⟩)⟩)⟩)⟩)⟩)⟩)
+
+theorem counts_sound {R : Spectrum} {A : Trace} (laws : Laws R A) :
+    Contains R (cert_counts database) := table_sound laws database_checked
+
+end Kourovka2052.Phase2

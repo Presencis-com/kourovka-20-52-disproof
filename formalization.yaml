@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Independent Feit-Thompson-free Lean 4 disproof of Kourovka Notebook Problem 20.52 at m = 16384"
+  description: >-
+    An independent, self-contained, Feit-Thompson-free Lean 4 disproof of Kourovka Notebook
+    Problem 20.52 (posed by Desmond MacHale), proving unconditionally that no finite non-abelian
+    group G of odd order satisfies |G| - k(G) = 262144 (= 16 * 16384). The formalization spans
+    95 modules (63,005 lines) and includes a standalone kernel-checked proof that every finite
+    group of odd order <= 442368 is solvable (`odd_order_solvable_le_442368`), followed by a
+    kernel-checked class-sieve exhaustion and twelve hand exclusions using strictly the three
+    standard axioms [propext, Classical.choice, Quot.sound] with zero sorry and zero native_decide.
+    Developed independently on 2026-12-16 alongside Sohaib Ali's independent disproof submitted
+    on 2026-12-15 (SohaibAli9/math-research).
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E45", "20D10", "20C15"]
+
+sources:
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory"
+    contributors:
+      - name: "E. I. Khukhro"
+        role: "editor"
+      - name: "V. D. Mazurov"
+        role: "editor"
+      - name: "Desmond MacHale"
+        role: "problem-proposer"
+    id: "arXiv:1401.0300v50"
+    type: paper
+    location: "Problem 20.52 (proposed by D. MacHale)"
+    relationship: other
+    note: >-
+      Problem 20.52 tracked in google-deepmind/formal-conjectures (FormalConjectures/Kourovka/20_52.lean).
+    author_endorsement: "not-contacted"
+  - title: "Independent Feit-Thompson-free disproof of Kourovka Problem 20.52 at m = 16384"
+    id: "https://github.com/SohaibAli9/math-research"
+    authors:
+      - "Sohaib Ali"
+    type: software
+    location: "lean/SolutionKourovka2052.lean (submitted 2026-12-15)"
+    relationship: independently-proves
+    note: >-
+      Prior independent disproof at m = 16384 (262144) submitted to Palomar and
+      google-deepmind/formal-conjectures (#10598) on 2026-12-15. Our formalization
+      was constructed completely independently via a distinct 95-module proof architecture
+      including a standalone odd-order solvability certificate for |G| <= 442368.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/SohaibAli9/math-research"
+    relationship: "independent"
+    note: >-
+      Prior independent Lean 4 disproof of Kourovka 20.52 at m = 16384 (2026-12-15,
+      google-deepmind/formal-conjectures PR #10598).
+  - id: "https://github.com/arielbenavi/kourovka-20-52"
+    relationship: "independent"
+    note: >-
+      Palomar entry PALOMAR-2026-12-08-000062 (partial realization for m = 2^(3^r - 1)).
+
+status:
+  scope: >-
+    Complete, independent Feit-Thompson-free refutation of Kourovka Notebook Problem 20.52
+    at m = 16384 (|G| - k(G) = 262144), zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kourovka2052.kourovka_20_52_disproof"
+      file: "SolutionKourovka2052.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted formalization"]
+      tool_setup: >-
+        AI-assisted mathematical proof search and Lean 4 formalization directed, reviewed,
+        and verified by Scott Brown (Presencis Ltd), independently sealed on 2026-12-16
+        (95 modules, 63,005 lines) and ported to leanprover/lean4:v4.36.0 + Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with proof search and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd).
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; machine-checked in Lean 4 against standard axioms
+    only with zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

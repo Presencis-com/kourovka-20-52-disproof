@@ -1,0 +1,24 @@
+name = "presencis_kourovka_20_52"
+version = "0.1.0"
+keywords = ["math", "group-theory"]
+defaultTargets = ["ChallengeKourovka2052", "SolutionKourovka2052"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Kourovka2052"
+
+[[lean_lib]]
+name = "ChallengeKourovka2052"
+roots = ["ChallengeKourovka2052"]
+
+[[lean_lib]]
+name = "SolutionKourovka2052"
+roots = ["SolutionKourovka2052"]
